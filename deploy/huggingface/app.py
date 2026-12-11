@@ -10,6 +10,20 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Free Spaces run on "ZeroGPU" hardware, which stops an app that reports no GPU function at
+# startup. AIRA needs no GPU (its models are cloud APIs), so a placeholder is declared and never
+# called, and HF's ZeroGPUMiddleware reports it when the server starts. `spaces` must be
+# imported before anything else.
+try:
+    import spaces
+    from spaces.zero import ZeroGPUMiddleware
+
+    @spaces.GPU
+    def _gpu_placeholder():
+        return None
+except ImportError:      # not on a Space (local run, Docker host)
+    ZeroGPUMiddleware = None
+
 REPO = "https://github.com/Nihar335/AIRA-Autonomous-AI-Sales-Voice-Agent.git"
 CHECKOUT = Path.home() / "aira"
 APP_DIR = CHECKOUT / "aria-voice-agent"
@@ -23,19 +37,11 @@ os.chdir(APP_DIR)
 sys.path.insert(0, str(APP_DIR))
 
 import uvicorn  # noqa: E402
+from main import app as aira_app  # noqa: E402
 
-# Free Spaces now run on "ZeroGPU" hardware, which stops any app that declares no GPU function.
-# AIRA needs no GPU (its models are cloud APIs), so this placeholder is declared and never called.
-try:
-    import spaces
-
-    @spaces.GPU
-    def _gpu_placeholder():
-        return None
-except ImportError:      # not on ZeroGPU (local run, CPU or Docker host)
-    pass
+app = ZeroGPUMiddleware(aira_app) if ZeroGPUMiddleware else aira_app
 
 if __name__ == "__main__":
     # proxy_headers: behind the Spaces proxy, rate limits must see each caller's own IP.
-    uvicorn.run("main:app", host="0.0.0.0", port=int(os.getenv("PORT", "7860")),
+    uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", "7860")),
                 proxy_headers=True, forwarded_allow_ips="*")
