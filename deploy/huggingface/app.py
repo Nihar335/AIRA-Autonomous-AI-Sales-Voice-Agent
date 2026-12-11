@@ -24,6 +24,17 @@ sys.path.insert(0, str(APP_DIR))
 
 import uvicorn  # noqa: E402
 
+# Free Spaces now run on "ZeroGPU" hardware, which stops any app that declares no GPU function.
+# AIRA needs no GPU (its models are cloud APIs), so this placeholder is declared and never called.
+try:
+    import spaces
+
+    @spaces.GPU
+    def _gpu_placeholder():
+        return None
+except ImportError:      # not on ZeroGPU (local run, CPU or Docker host)
+    pass
+
 if __name__ == "__main__":
     # proxy_headers: behind the Spaces proxy, rate limits must see each caller's own IP.
     uvicorn.run("main:app", host="0.0.0.0", port=int(os.getenv("PORT", "7860")),
