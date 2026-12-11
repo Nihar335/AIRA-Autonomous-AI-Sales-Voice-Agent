@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aira AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+<script>/* DEV ONLY: worst-case data switch, localhost with ?data= */ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]data=/.test(location.search)) document.write('<script src="dev-worstcase.js"><\/script>');</script>
+</head>
+<body>
+<!-- ONE page for everyone. It first asks "customer or admin?":
+       customer -> the call + a live chat summary (the server sends no internal data, mode "customer")
+       admin    -> sign-in -> Live call (call + cockpit), Knowledge, Sales, Quality, Users -->
+
+<!-- Icon sprite (stroke icons, 24x24 grid) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-switch" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  </defs>
+</svg>
+
+<div class="shell">
+  <!-- ======================= Admin sidebar (shown only when signed in) ======================= -->
+  <aside id="tabs" class="sidebar hidden" aria-label="Console navigation">
+    <div class="sb-brand">
+      <span class="logo" aria-hidden="true"><svg class="i"><use href="#i-wave"/></svg></span>
+      <div><b>Aira AI</b><span>Sales console</span></div>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Switch between light and dark mode" title="Switch light / dark mode"><svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button>
+    </div>
+    <nav class="sb-nav">
+      <span class="sb-label">Workspace</span>
+      <button id="tab-live" onclick="showTab('live')"><svg class="i"><use href="#i-activity"/></svg>Live call</button>
+      <button id="tab-dash" onclick="showTab('dash')"><svg class="i"><use href="#i-chart"/></svg>Sales</button>
+      <button id="tab-kb" onclick="showTab('kb')"><svg class="i"><use href="#i-book"/></svg>Knowledge</button>
+      <button id="tab-quality" onclick="showTab('quality')"><svg class="i"><use href="#i-check-circle"/></svg>Quality</button>
+      <button id="tab-users" onclick="showTab('users')"><svg class="i"><use href="#i-users"/></svg>Users</button>
+    </nav>
+    <button class="primary switch-customer" onclick="goRole('customer')" title="Open the public page customers see">
+      <svg class="i"><use href="#i-phone"/></svg><span>Switch to customer mode</span>
+    </button>
+    <div class="sb-foot">
+      <div id="who" class="who"></div>
+      <div class="sb-actions">
+        <button id="logout" class="ghost sm hidden" title="Log out"><svg class="i"><use href="#i-logout"/></svg><span>Log out</span></button>
+      </div>
+    </div>
+  </aside>
+  <script>/* Signed in already: draw the console frame before first paint, so the page doesn't drop down when admin.js runs */
+    try { if (location.hash !== "#customer" && sessionStorage.getItem("adminToken")) document.getElementById("tabs").classList.remove("hidden"); } catch (e) {}</script>
+
+  <div class="content">
+    <!-- ======================= Top bar (home page and sign-in) ======================= -->
+    <header class="topbar">
+      <a class="brand" href="#" onclick="goRole('');return false">
+        <span class="logo" aria-hidden="true"><svg class="i"><use href="#i-wave"/></svg></span>
+        <b>Aira AI</b>
+      </a>
+      <span id="subtitle"></span>
+      <div class="right">
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Switch between light and dark mode" title="Switch light / dark mode"><svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button>
+        <button id="teamSignIn" class="ghost sm" onclick="goRole('')" title="Back to the admin console">
+          <svg class="i"><use href="#i-lock"/></svg><span>Admin</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- ============================ Team sign-in ============================ -->
+      <section id="login" class="auth hidden">
+        <div class="auth-card">
+          <span class="logo lg" aria-hidden="true"><svg class="i"><use href="#i-wave"/></svg></span>
+          <h2>Sign in to the console</h2>
+          <p class="muted">Use your work Google account or the admin password.</p>
+          <a id="googleBtn" class="google hidden" href="/api/auth/google/start">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+            Continue with Google
+          </a>
+          <div id="orLine" class="or hidden"><span>or</span></div>
+          <form id="loginForm">
+            <label class="field-label" for="password">Admin password</label>
+            <div class="pw">
+              <input id="password" type="password" placeholder="Enter password" autocomplete="off" spellcheck="false" required>
+              <button type="button" id="pwToggle" aria-label="Show password">Show</button>
+            </div>
+            <div id="loginErr" class="err"></div>
+            <button class="primary block" type="submit">Sign in</button>
+          </form>
+          <p id="pwHint" class="hint">The password is <code>ADMIN_PASSWORD</code> in the server's <code>.env</code> file.</p>
+        </div>
+        <button class="primary switch-customer" onclick="goRole('customer')" title="Open the public page customers see">
+          <svg class="i"><use href="#i-phone"/></svg><span>Switch to customer mode</span>
+        </button>
+      </section>
+
+      <!-- ============================ Home: talk to Aira (call + live chat summary) ============================ -->
+      <section id="view-customer" class="hidden">
+        <div class="home">
+          <div class="home-intro">
+            <h1>Expert answers, in an instant.</h1>
+            <p class="lede">Ask Aira about our services and pricing, or book a free 30-minute demo. She answers any time, day or night.</p>
+            <div class="langs" role="group" aria-labelledby="langsLabel">
+              <span class="langs-label" id="langsLabel">Speak to Aira in</span>
+              <div class="langs-row">
+                <button type="button" class="lang-opt" data-lang="en" lang="en">English</button>
+                <button type="button" class="lang-opt" data-lang="hi" lang="hi">हिन्दी</button>
+                <button type="button" class="lang-opt" data-lang="hinglish" lang="en">Hinglish</button>
+                <button type="button" class="lang-opt" data-lang="kn" lang="kn">ಕನ್ನಡ</button>
+                <button type="button" class="lang-opt" data-lang="te" lang="te">తెలుగు</button>
+              </div>
+            </div>
+            <button type="button" id="sampleBtn" class="sample-btn" aria-pressed="false" onclick="toggleSample()">
+              <span class="tape" aria-hidden="true"><svg class="i play"><use href="#i-play"/></svg><svg class="i stop"><use href="#i-stop"/></svg></span>
+              <span class="txt"><b id="sampleTitle">Hear a sample call</b><span id="sampleSub">Dental clinic · English · 1 min</span></span>
+            </button>
+          </div>
+          <div id="customerCallSlot"></div>
+          <aside id="summaryPanel" aria-labelledby="sumTitle">
+            <h2 id="sumTitle">Your summary</h2>
+            <div id="sumBody"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============================ 4. Admin: Live call (call + cockpit) ============================ -->
+      <section id="live" class="hidden">
+        <div class="page-head">
+          <div><h1>Live call</h1><p>Call Aira as a customer and watch her reasoning, scoring and latency in real time.</p></div>
+          <span id="health" class="meta-pill hidden">Checking the server…</span>
+        </div>
+        <div class="call-layout">
+          <div id="adminCallSlot"></div>
+          <div class="cockpit">
+            <div class="card wide doing-card log-cell">
+              <h3><span class="do-lamp" aria-hidden="true"></span>What Aira is doing</h3>
+              <div id="doing" aria-live="polite"><p class="empty-line">Start a test call. Each answer shows here: what Aira looked up, what she saved, and why.</p></div>
+            </div>
+            <div class="card metric">
+              <h3>Lead score</h3>
+              <div class="metric-row">
+                <div class="score"><span id="score">–</span><small>/100</small></div>
+                <span id="tier" class="tier cold">cold</span>
+              </div>
+              <div class="meter"><i id="scoreBar"></i></div>
+              <div class="small muted" id="intent"></div>
+            </div>
+            <div class="card metric">
+              <h3>Sentiment</h3>
+              <div class="sent" id="sentiment">–</div>
+              <div class="small muted" id="emotion"></div>
+              <svg id="spark" width="100%" height="40" viewBox="0 0 200 40" preserveAspectRatio="none"></svg>
+              <div class="alert" id="alert"></div>
+            </div>
+            <div class="card">
+              <h3>BANT qualification</h3>
+              <div id="bant"><p class="empty-line">Updates after each customer turn.</p></div>
+            </div>
+            <div class="card">
+              <h3>Latency <span class="h-sub">last turn</span></h3>
+              <div id="latency"><p class="empty-line">No turns yet.</p></div>
+              <div class="mono-note" id="provider"></div>
+            </div>
+            <div class="card wide log-cell">
+              <h3>Agent reasoning &amp; actions</h3>
+              <div id="trace"><p class="empty-line">Each turn shows guardrails, retrieved facts, tools used and the agent's reasoning.</p></div>
+            </div>
+            <div class="card wide log-cell insights-cell">
+              <h3>Insights</h3>
+              <div id="insights" class="empty-line">Buying signals, objections and the next best action appear here.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 5. Admin: Knowledge ============================ -->
+      <section id="app" class="hidden stack">
+        <div class="page-head">
+          <div><h1>Knowledge base</h1><p>Documents Aira can cite on calls, and confidential material only your team can search.</p></div>
+          <span id="mode" class="meta-pill hidden"></span>
+        </div>
+        <div class="card" id="uploadCard">
+          <div class="card-head"><h3>Upload a document</h3><span class="h-sub">PDF, Markdown or text, up to <span id="maxMb">50</span> MB. Uploading a file with the same name replaces the old version.</span></div>
+          <div class="upload-grid">
+            <div id="drop" class="drop" tabindex="0" role="button">
+              <span class="drop-icon"><svg class="i"><use href="#i-upload"/></svg></span>
+              <b>Drop files here or <u>browse</u></b>
+              <span class="small muted">They are indexed for search right away</span>
+            </div>
+            <input id="file" type="file" accept=".pdf,.md,.txt" class="hidden">
+            <div class="scopes">
+              <label class="scope internal">
+                <input type="radio" name="scope" value="internal" checked>
+                <span><b>Internal</b> <span class="badge internal">Confidential</span>
+                <span class="small muted">Only your team can search it. Aira never reads it, so customers can't hear it.</span></span>
+              </label>
+              <label class="scope">
+                <input type="radio" name="scope" value="public">
+                <span><b>Public</b> <span class="badge public">Agent knowledge</span>
+                <span class="small muted">Aira uses it to answer customers. Anything here may be said on a call.</span></span>
+              </label>
+            </div>
+          </div>
+          <div id="queue" class="queue"></div>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="card-head"><h3>Public</h3><span class="badge public">Aira can use</span></div>
+            <div id="list-public"></div>
+          </div>
+          <div class="card" id="internalCard">
+            <div class="card-head"><h3>Internal</h3><span class="badge internal">Managers and admins</span></div>
+            <div id="list-internal"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Search the knowledge base</h3></div>
+          <form id="searchForm" class="searchbar">
+            <div class="input-icon"><svg class="i"><use href="#i-search"/></svg>
+              <input id="q" placeholder="e.g. What is our discount policy?" required maxlength="500"></div>
+            <select id="searchScope">
+              <option value="public">Public (what Aira finds)</option>
+              <option value="internal">Internal (confidential)</option>
+            </select>
+            <button class="primary" type="submit">Search</button>
+          </form>
+          <div id="hits"></div>
+        </div>
+      </section>
+
+      <!-- ============================ 6. Admin: Sales dashboard ============================ -->
+      <section id="dash" class="hidden q-page">
+        <div class="page-head">
+          <div><h1>Sales</h1><p>Every call Aira handled, the leads she qualified and the demos she booked.</p></div>
+          <button class="ghost" onclick="loadDashboard().catch((e) => toast(e.message, true))"><svg class="i"><use href="#i-refresh"/></svg>Refresh</button>
+        </div>
+        <!-- The pipeline: a black deck with LED meters, like the call panel -->
+        <div class="deck" id="stats"></div>
+        <div class="sv-grid" id="salesCharts"></div>
+        <div class="q-sec">
+          <div class="q-sec-head"><h2>Leads</h2><div class="pills" id="leadFilter" role="group" aria-label="Filter leads"></div></div>
+          <div id="leads"></div>
+          <button class="lead-all hidden" id="leadAll"></button>
+        </div>
+        <div class="q-sec grid2">
+          <div class="card"><div class="card-head"><h3>Call summaries</h3></div><div id="calls"></div></div>
+          <div class="card"><div class="card-head"><h3>Booked demos</h3></div><div id="appts"></div></div>
+        </div>
+      </section>
+
+      <!-- ============================ 7. Admin: Quality ============================ -->
+      <section id="quality" class="hidden q-page">
+        <div class="page-head">
+          <div><h1>Quality</h1><p>How Aira performed across the last 500 turns.</p></div>
+          <button class="ghost" onclick="loadQuality().catch((e) => toast(e.message, true))"><svg class="i"><use href="#i-refresh"/></svg>Refresh</button>
+        </div>
+        <p class="q-status" id="qStatus"></p>
+        <div class="q-heroes" id="qStats"></div>
+
+        <div class="q-sec">
+          <div class="q-sec-head">
+            <h2>Reply time</h2>
+            <div class="q-legend"><span><i class="typ"></i>Typical</span><span><i class="slow"></i>Slowest 5%</span></div>
+          </div>
+          <div id="qChart"></div>
+        </div>
+
+        <div class="q-sec q-two">
+          <div><div class="q-sec-head"><h2>Models answering</h2><span class="q-aside" id="qModelsN"></span></div><div id="qMix"></div></div>
+          <div><div class="q-sec-head"><h2>Evals by category</h2><span class="q-aside" id="qEvalVer"></span></div><div id="qEval"></div></div>
+        </div>
+
+        <details class="q-more">
+          <summary>More details: routing, tokens, cost and guardrails<svg class="i"><use href="#i-chevron-left"/></svg></summary>
+          <div id="qMore"></div>
+        </details>
+
+        <div class="q-sec stack">
+          <div class="card flush" id="qTurnsCard"><div class="card-head"><h3>Recent turns</h3><span class="h-sub">click a row for the full trace</span></div><div id="qTraces" class="scroll-x"></div></div>
+          <div class="card flush" id="auditCard"><div class="card-head"><h3>Audit log</h3></div><div id="qAudit" class="scroll-x"></div></div>
+        </div>
+      </section>
+
+      <!-- ============================ 8. Admin: Users ============================ -->
+      <section id="users" class="hidden stack">
+        <div class="page-head">
+          <div><h1>Users</h1><p>People sign in with Google using these emails. Deactivating a user removes access immediately.</p></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Add or update a user</h3></div>
+          <form id="userForm" class="userform">
+            <label><span class="field-label">Email</span><input id="uEmail" type="email" placeholder="name@company.com" required></label>
+            <label><span class="field-label">Name</span><input id="uName" placeholder="Optional"></label>
+            <label><span class="field-label">Role</span><select id="uRole"><option value="sales_rep">sales_rep</option><option value="manager">manager</option>
+              <option value="viewer">viewer</option><option value="admin">admin</option></select></label>
+            <label class="switch"><input id="uActive" type="checkbox" checked><span>Active</span></label>
+            <button class="primary" type="submit">Save user</button>
+          </form>
+        </div>
+        <div class="card flush"><div class="card-head"><h3>Team</h3></div><div id="uList" class="scroll-x"></div></div>
+        <div class="card"><div class="card-head"><h3>Role permissions</h3></div><div id="uRoles"></div></div>
+      </section>
+
+      <!-- ============ The call panel: ONE copy, moved into the customer view or the admin Live call tab ============ -->
+      <div id="callHome" class="hidden">
+      <div id="callPanel" class="call">
+        <div class="call-head">
+          <div class="agent-id">
+            <span class="avatar"><svg class="i"><use href="#i-wave"/></svg></span>
+            <div><b>Aira</b><span>AI sales assistant</span></div>
+          </div>
+          <div class="vu" aria-hidden="true"><i style="--n:0;--h:0.35"></i><i style="--n:1;--h:0.55"></i><i style="--n:2;--h:0.4"></i><i style="--n:3;--h:0.7"></i><i style="--n:4;--h:0.5"></i><i style="--n:5;--h:0.85"></i><i style="--n:6;--h:0.6"></i><i style="--n:7;--h:0.95"></i><i style="--n:8;--h:0.7"></i><i style="--n:9;--h:0.5"></i><i style="--n:10;--h:0.8"></i><i style="--n:11;--h:0.65"></i><i style="--n:12;--h:1"></i><i style="--n:13;--h:0.75"></i><i style="--n:14;--h:0.55"></i><i style="--n:15;--h:0.9"></i><i style="--n:16;--h:0.6"></i><i style="--n:17;--h:0.45"></i><i style="--n:18;--h:0.8"></i><i style="--n:19;--h:0.55"></i><i style="--n:20;--h:0.7"></i><i style="--n:21;--h:0.4"></i><i style="--n:22;--h:0.6"></i><i style="--n:23;--h:0.35"></i></div>
+          <span class="call-state"><i></i><span class="idle-t">Ready</span><span class="live-t">On call</span><span class="sample-t">Sample call</span></span>
+        </div>
+        <div class="call-setup">
+          <div class="controls">
+            <input id="phone" type="tel" inputmode="tel" placeholder="Your phone number" autocomplete="tel" maxlength="20"
+                   onkeydown="if(event.key==='Enter'){startCall()}">
+            <select id="lang" title="The language you will speak (mic + Aira's replies)">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी Hindi</option>
+              <option value="hinglish">Hinglish</option>
+              <option value="kn">ಕನ್ನಡ Kannada</option>
+              <option value="te">తెలుగు Telugu</option>
+            </select>
+            <button id="startBtn" class="primary" onclick="startCall()"><svg class="i"><use href="#i-phone"/></svg>Start call</button>
+            <button id="endBtn" class="danger hidden" onclick="endCall()"><svg class="i end"><use href="#i-phone"/></svg>End call</button>
+          </div>
+          <div class="prefs">
+            <select id="chatView" class="sm" title="How messages appear in the chat" onchange="setChatView(this.value)">
+              <option value="original">Show as spoken</option>
+              <option value="en">Show in English</option>
+            </select>
+            <label class="switch" title="Off = your browser's voice, faster"><input type="checkbox" id="natural" checked><span>Natural voice</span></label>
+            <label class="switch" title="Aira listens again automatically after she speaks"><input type="checkbox" id="handsfree" checked><span>Hands-free</span></label>
+          </div>
+        </div>
+        <div id="banners"></div>
+        <div id="chat"></div>
+        <div class="composer">
+          <button id="mic" onclick="toggleMic()" disabled title="Click to talk" aria-label="Talk"><svg class="i"><use href="#i-mic"/></svg></button>
+          <div class="typed-wrap">
+            <input id="typed" placeholder="Type a message…" disabled
+                   onkeydown="if(event.key==='Enter'){sendTyped()}">
+            <button class="send" onclick="sendTyped()" aria-label="Send" title="Send"><svg class="i"><use href="#i-send"/></svg></button>
+          </div>
+        </div>
+        <div class="call-foot">
+          <div id="status"></div>
+          <div id="privacyNote" class="note"><svg class="i"><use href="#i-lock"/></svg>Never share card numbers, OTPs, passwords, Aadhaar or PAN. Aira never needs them.</div>
+        </div>
+      </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="modal" class="hidden"><div class="card" id="modalBody"></div></div>
+<dialog id="preview">
+  <div class="dialog-head">
+    <b id="previewName"></b><span id="previewBadge"></span>
+    <button class="icon-btn" onclick="document.getElementById('preview').close()" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <pre id="previewText"></pre>
+</dialog>
+<div id="toast" class="hidden"></div>
+
+<script src="call-core.js"></script>
+<script src="customer.js"></script>
+<script src="sample-call.js"></script>
+<script src="cockpit.js"></script>
+<script src="admin.js"></script>
+<script src="app.js"></script>
+<script>
+// Language row on the home page: each language in its own script. It drives the
+// call panel's #lang select, and follows it when the call auto-detects a language.
+(function () {
+  const sel = document.getElementById("lang");
+  const opts = document.querySelectorAll(".lang-opt");
+  const sync = () => opts.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === sel.value)));
+  opts.forEach(b => b.addEventListener("click", () => { sel.value = b.dataset.lang; sel.dispatchEvent(new Event("change")); sync(); }));
+  sel.addEventListener("change", sync);
+  // call-core.js sets sel.value directly when it detects a language; watch for that too.
+  const desc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+  Object.defineProperty(sel, "value", { get() { return desc.get.call(this); }, set(v) { desc.set.call(this, v); sync(); } });
+  sync();
+})();
+</script>
+</body>
+</html>

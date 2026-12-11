@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your Calls · Aira AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+<script>/* DEV ONLY: worst-case data switch, localhost with ?data= */ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]data=/.test(location.search)) document.write('<script src="dev-worstcase.js"><\/script>');</script>
+<style>
+  /* Page-specific layout; tokens and components come from styles.css */
+  .portal { max-width: 700px; margin: 0 auto; padding: 32px 16px 64px; }
+  .portal h1 { font-size: clamp(40px, 7vw, 56px); font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+  .portal .lede { color: var(--text-2); margin: 12px 0 30px; font-size: var(--t-md); }
+  .portal .card + .card { margin-top: 14px; }
+  .call-card .when { font-size: var(--t-sm); color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .call-card p { color: var(--text); font-size: var(--t-md); line-height: 1.6; max-width: 62ch; }
+  .call-card h4 { font-size: var(--t-sm); font-weight: 700; color: var(--text); margin: 20px 0 8px; }
+  .call-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: var(--text-2); overflow-wrap: anywhere; }
+  .convo { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding: 16px; background: var(--well); border: 1px solid var(--border); box-shadow: var(--recess); border-radius: var(--r-md); }
+  .convo .msg { animation: none; font-size: var(--t-sm); }
+  .convo .msg.agent { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+  .convo .msg.customer { background: var(--deck); color: #ededE8; }
+  /* The demo: a slice of the black deck with an amber lamp */
+  .demo-card { display: flex; gap: 16px; align-items: flex-start; border: 1px solid #000; background: var(--deck); color: #ededE8; margin-bottom: 14px; box-shadow: var(--shadow-deck); }
+  .demo-card .ic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--amber); color: #1c1c1c; flex: none; }
+  .demo-card .k { font-size: var(--t-sm); color: #9a9a92; font-weight: 600; }
+  .demo-card .d { font-size: var(--t-xl); font-weight: 800; letter-spacing: -.02em; margin: 2px 0; color: #fff; }
+  .demo-card .t { color: #c9c9c2; margin-bottom: 10px; }
+  .demo-card a { color: var(--amber); text-decoration-color: currentColor; }
+  .err-card { border-color: var(--bad-line); background: var(--bad-soft); color: var(--bad); }
+  .again { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; height: 48px; padding: 0 24px; border-radius: 999px;
+           background: var(--amber); color: #1c1c1c; font-weight: 700; font-size: var(--t-base); text-decoration: none;
+           box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 0 0 1px #c88a00; }
+  .again:hover { background: var(--amber-hover); }
+  .privacy { display: flex; gap: 8px; align-items: flex-start; margin-top: 36px; font-size: var(--t-sm); color: var(--muted); line-height: 1.6; max-width: 62ch; }
+  .privacy .i { margin-top: 3px; flex: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  </defs>
+</svg>
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="logo" aria-hidden="true"><svg class="i"><use href="#i-wave"/></svg></span>
+    <b>Aira AI</b>
+  </a>
+  <span id="subtitle">Your conversations</span>
+  <div class="right"><button class="theme-toggle" onclick="toggleTheme()" aria-label="Switch between light and dark mode" title="Switch light / dark mode"><svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button></div>
+</header>
+<main class="portal">
+  <div id="out"><h1>Hello</h1><p class="lede">Everything from your conversations with Aira.</p><div class="card call-card" style="min-height:150px" aria-busy="true"></div></div>
+  <p class="privacy"><svg class="i"><use href="#i-lock"/></svg><span>This page is private to you. Anyone with this link can see it, so please don't share it.
+    If you think someone else has it, ask Aira AI to reset it.</span></p>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeLink = (u) => /^https?:\/\//i.test(u || "") ? esc(u) : "#";
+const icon = (name) => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const when = (iso) => { const d = new Date(iso); return isNaN(d) ? esc(iso) : d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }); };
+
+// The secret is after '#', so it never leaves the browser in the URL; we send it in the request body.
+const token = decodeURIComponent(location.hash.slice(1));
+
+async function load() {
+  if (!token) { $("out").innerHTML = `<div class="card err-card">This page needs your private link. Please use the link Aira AI sent you.</div>`; return; }
+  const res = await fetch("/api/portal", { method: "POST", headers: { "Content-Type": "application/json" },
+                                           body: JSON.stringify({ token }) });
+  const d = await res.json().catch(() => ({}));
+  if (!res.ok) { $("out").innerHTML = `<div class="card err-card">${esc(d.detail || "Could not load your calls.")}</div>`; return; }
+
+  let html = `<h1>${d.name ? "Hi " + esc(d.name) : "Hello"}</h1>
+    <p class="lede">Everything from your conversations with Aira.</p>`;
+
+  const upcoming = d.appointments;
+  if (upcoming.length) html += upcoming.map(a => `<div class="card demo-card"><span class="ic">${icon("calendar")}</span><div>
+      <div class="k">Your demo</div><div class="d">${esc(a.start)} IST</div><div class="t">${esc(a.topic)}</div>
+      <a href="${safeLink(a.link)}" target="_blank" rel="noopener">Add to Google Calendar</a></div></div>`).join("");
+
+  html += d.calls.length ? d.calls.map(c => `<div class="card call-card">
+      <div class="when">${when(c.date)}</div>
+      <p>${c.summary ? esc(c.summary) : "<span class='muted'>A written summary isn't available for this call. You can read the full conversation below.</span>"}</p>
+      ${c.next_steps.length ? `<h4>What happens next</h4><ul>${c.next_steps.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+      <details><summary>Full conversation</summary><div class="convo">
+        ${c.transcript.map(t => `<div class="msg ${t.who === "agent" ? "agent" : "customer"}">${esc(t.text)}</div>`).join("")}
+      </div></details></div>`).join("")
+    : `<div class="card muted">No calls yet.</div>`;
+  html += `<a class="again" href="/#customer">${icon("phone")}${d.calls.length ? "Talk to Aira again" : "Talk to Aira"}</a>`;
+  $("out").innerHTML = html;
+}
+load().catch(() => $("out").innerHTML = `<div class="card err-card">Could not reach the server. Please try again later.</div>`);
+</script>
+</body>
+</html>

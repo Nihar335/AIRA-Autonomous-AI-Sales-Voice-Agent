@@ -1,0 +1,20 @@
+# Secrets and local config
+.env
+**/.env
+.claude/
+**/.claude/
+
+# Python
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local databases and generated indexes
+aria-voice-agent/data/*.db
+aria-voice-agent/data/rag_index*.json
+aria-voice-agent/data/evals/
+
+# Office lock files
+~$*
