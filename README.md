@@ -4,11 +4,12 @@
 
 **An AI sales agent that answers phone-style calls in five Indian languages, qualifies the lead, books the demo and logs it in a CRM, showing its reasoning live as it goes.**
 
-### [▶ Try AIRA in your browser](https://nihar335.github.io/AIRA-Autonomous-AI-Sales-Voice-Agent/)
+### [▶ Talk to AIRA live](https://nihar335-aira.hf.space/#customer)
 
-Nothing to install. Open the link, press **Hear a sample call** and listen to AIRA handle a real sales conversation.
+Nothing to install. Open the link, press **Start call**, allow the microphone and talk to AIRA in English, Hindi, Hinglish, Kannada or Telugu.
 
-[![Live demo](https://img.shields.io/badge/Live_demo-Open_AIRA-f5b301?style=for-the-badge&logo=googlechrome&logoColor=white)](https://nihar335.github.io/AIRA-Autonomous-AI-Sales-Voice-Agent/)
+[![Talk to AIRA live](https://img.shields.io/badge/Live_app-Talk_to_AIRA-f5b301?style=for-the-badge&logo=huggingface&logoColor=white)](https://nihar335-aira.hf.space/#customer)
+[![Sample call](https://img.shields.io/badge/Preview-Hear_a_sample_call-555555?style=for-the-badge&logo=googlechrome&logoColor=white)](https://nihar335.github.io/AIRA-Autonomous-AI-Sales-Voice-Agent/)
 [![Architecture](https://img.shields.io/badge/System-Architecture-2563eb?style=for-the-badge&logo=diagramsdotnet&logoColor=white)](https://nihar335.github.io/AIRA-Autonomous-AI-Sales-Voice-Agent/architecture.html)
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
@@ -18,13 +19,13 @@ Nothing to install. Open the link, press **Hear a sample call** and listen to AI
 ![MCP](https://img.shields.io/badge/MCP-tool_server-111111)
 ![Tests](https://img.shields.io/badge/tests-64_passing-brightgreen)
 
-<a href="https://nihar335.github.io/AIRA-Autonomous-AI-Sales-Voice-Agent/">
+<a href="https://nihar335-aira.hf.space/#customer">
   <img src=".github/assets/aira-sample-call.jpg" alt="AIRA's call page playing the sample call: a dental clinic owner asks about pricing and AIRA quotes the Starter plan" width="900">
 </a>
 
 </div>
 
-> **About the online demo.** GitHub Pages hosts static files only, so the link above runs the real interface with a recorded sample call (English or Hindi). Talking to AIRA live, and the admin console, need the Python server and your own free API keys: see [Run it yourself](#run-it-yourself), about five minutes.
+> **Where it runs.** The live app is the full AIRA server on a free [Hugging Face Space](https://huggingface.co/spaces/Nihar335/AIRA). If nobody has used it for a while it sleeps, and the first visit takes about a minute to wake it. Its storage is not kept, so calls and leads reset when it restarts. The [preview on GitHub Pages](https://nihar335.github.io/AIRA-Autonomous-AI-Sales-Voice-Agent/) opens instantly and plays a recorded sample call. To run AIRA on your own computer, see [Run it yourself](#run-it-yourself).
 
 ---
 
@@ -121,7 +122,8 @@ aria-voice-agent/        the application
   evals/  tests/         golden conversations and offline unit tests
   docs/                  architecture, scaling, security and costs
   scripts/build_pages.py builds the online demo into docs/
-docs/                    the online demo, served by GitHub Pages (generated, don't edit)
+docs/                    the online preview, served by GitHub Pages (generated, don't edit)
+deploy/huggingface/      the live app's Hugging Face Space files
 learn/                   build notes, stage by stage, and the project guide
 voice_samples/           voice comparisons used to pick AIRA's voices
 Aira_Presentation_Nihar_Kanakam.pptx   project presentation
@@ -141,6 +143,6 @@ Aira_Presentation_Nihar_Kanakam.pptx   project presentation
 
 <div align="center">
 
-Built by **[Nihar Kanakam](https://github.com/Nihar335)** · [Live demo](https://nihar335.github.io/AIRA-Autonomous-AI-Sales-Voice-Agent/)
+Built by **[Nihar Kanakam](https://github.com/Nihar335)** · [Live app](https://nihar335-aira.hf.space/#customer) · [Sample call](https://nihar335.github.io/AIRA-Autonomous-AI-Sales-Voice-Agent/)
 
 </div>

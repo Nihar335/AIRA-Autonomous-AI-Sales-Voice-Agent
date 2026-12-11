@@ -23,6 +23,8 @@ EXTRA_CSS = """
 /* GitHub Pages preview (pages-demo.js) */
 .preview-pill { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 @media (max-width: 640px) { .preview-pill span { display: none; } }
+.live-link { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 8px; text-decoration: none; font-weight: 600; margin: 6px 0 2px;
+             background: var(--ink); color: var(--on-ink); }
 """
 
 
