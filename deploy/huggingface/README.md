@@ -3,8 +3,8 @@ title: AIRA Autonomous AI Sales Voice Agent
 emoji: 🎙️
 colorFrom: yellow
 colorTo: blue
-sdk: docker
-app_port: 7860
+sdk: gradio
+app_file: app.py
 pinned: true
 short_description: AI sales voice agent in 5 Indian languages
 ---
@@ -17,8 +17,10 @@ Code, architecture and setup: https://github.com/Nihar335/AIRA-Autonomous-AI-Sal
 
 ## Running this Space
 
-This Space holds only `Dockerfile` and this README; the image clones the app from GitHub
-(source of these two files: `deploy/huggingface/` in that repository).
+This Space holds only `app.py`, `requirements.txt` and this README (source: `deploy/huggingface/`
+in that repository). It uses the free Gradio Space type, but `app.py` downloads the app from
+GitHub and runs its own FastAPI server; Gradio is not used. `Dockerfile` there does the same
+on a paid Docker Space or any Docker host.
 
 Secrets (Settings > Variables and secrets):
 
@@ -31,6 +33,6 @@ Secrets (Settings > Variables and secrets):
 
 Variables: `LLM_PROVIDER=groq`.
 
-To update after pushing to GitHub: Settings > **Factory rebuild**.
+To update after pushing to GitHub: Settings > **Restart this Space**.
 Free Spaces sleep after 48 hours without visitors and wake on the next visit (about a minute).
 Their disk is not kept: calls, leads and bookings reset when the Space restarts.

@@ -1,0 +1,11 @@
+# The server's packages (see aria-voice-agent/requirements.txt). Web-server versions are left
+# to the Space, so they match the ones its preinstalled Gradio needs.
+fastapi
+uvicorn[standard]
+python-dotenv
+httpx
+google-genai==1.2.0
+groq==0.15.0
+edge-tts==7.3.1
+numpy
+pypdf
