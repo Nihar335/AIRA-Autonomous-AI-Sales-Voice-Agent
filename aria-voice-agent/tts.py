@@ -133,6 +133,17 @@ async def _synthesize(text: str, voice: str, rate: str = "+8%") -> bytes:
     return audio
 
 
+# How the voices should SAY the name. Written "Aira", the edge-tts voices read it as "Aera";
+# it is pronounced "Eye-ra". Only the spoken text changes: the chat still shows "Aira".
+_NAME = re.compile(r"\bAira\b")
+SPOKEN_NAME = {"en": "Eye-ra", "hinglish": "Eye-ra", "hi": "आइरा"}
+
+
+def spoken(text: str, language: str) -> str:
+    say = SPOKEN_NAME.get(language)
+    return _NAME.sub(say, text) if say else text
+
+
 def uses_gemini(language: str) -> bool:
     return bool(config.GEMINI_API_KEY) and language in config.GEMINI_TTS_LANGS
 
@@ -152,7 +163,7 @@ async def speak(text: str, language: str = "en") -> dict:
 
     voice = VOICES.get(language, VOICES["en"])
     try:
-        audio = await asyncio.wait_for(_synthesize(text, voice, EDGE_RATE.get(language, "+8%")), timeout=8)
+        audio = await asyncio.wait_for(_synthesize(spoken(text, language), voice,EDGE_RATE.get(language, "+8%")), timeout=8)
         # base64 = turns binary audio into text, so it fits inside a JSON response.
         encoded = base64.b64encode(audio).decode() if audio else None
     except Exception as e:

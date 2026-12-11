@@ -1,0 +1,43 @@
+{
+  "_about": "Sample call played on the home page (sample-call.js). A dental clinic owner calls Aira. Prices match knowledge_base/02_services_pricing.md. Audio: samples/<lang>-<n>.mp3, made from these lines with edge-tts (Aira = the app's own voice).",
+  "voices": {
+    "en": { "agent": "en-IN-NeerjaNeural", "agent_rate": "+8%", "customer": "en-IN-PrabhatNeural", "customer_rate": "+4%" },
+    "hi": { "agent": "hi-IN-SwaraNeural", "agent_rate": "+5%", "customer": "hi-IN-MadhurNeural", "customer_rate": "+4%" }
+  },
+  "en": {
+    "label": "English",
+    "caller": "Dr. Arjun Rao, dental clinic",
+    "lines": [
+      { "who": "agent", "text": "Hi, this is Aira from Aira AI. How can I help you today?" },
+      { "who": "customer", "text": "Hi. I run a dental clinic in Indiranagar, and we miss a lot of calls when the front desk is busy. Can your AI answer them?" },
+      { "who": "agent", "text": "Yes, it can. Aira answers every call, day or night, books appointments straight into your calendar, and speaks English, Hindi and Kannada. About how many calls does your clinic get in a month?",
+        "summary": { "recap": "You asked whether Aira can answer your dental clinic's missed calls.", "points": ["Aira answers every call, 24x7, and books appointments into your calendar", "Speaks English, Hindi and Kannada"] } },
+      { "who": "customer", "text": "Around four hundred. What would that cost?" },
+      { "who": "agent", "text": "Four hundred calls fits our Starter plan: twenty-five thousand rupees one-time setup, then fifteen thousand a month for up to five hundred calls. Shall I book a free thirty-minute demo for you?",
+        "summary": { "recap": "You asked whether Aira can answer your dental clinic's missed calls, and what it costs for about 400 calls a month.", "points": ["Aira answers every call, 24x7, and books appointments into your calendar", "Speaks English, Hindi and Kannada", "Starter plan: ₹25,000 one-time setup + ₹15,000 a month, up to 500 calls"] } },
+      { "who": "customer", "text": "Yes, tomorrow morning works. I'm Doctor Arjun Rao." },
+      { "who": "agent", "text": "Done, Doctor Rao. Your demo is booked for tomorrow at eleven a.m., and the calendar invite is on its way. Is there anything else I can help with?",
+        "booking": "11:00" },
+      { "who": "customer", "text": "No, that's all. Thank you!" },
+      { "who": "agent", "text": "Thank you, Doctor. Talk to you tomorrow!" }
+    ]
+  },
+  "hi": {
+    "label": "हिन्दी",
+    "caller": "डॉ. अर्जुन राव, डेंटल क्लिनिक",
+    "lines": [
+      { "who": "agent", "text": "नमस्ते, मैं Aira AI से Aira बोल रही हूँ। बताइए, मैं आपकी क्या मदद कर सकती हूँ?" },
+      { "who": "customer", "text": "नमस्ते। मेरा इंदिरानगर में डेंटल क्लिनिक है, और रिसेप्शन व्यस्त होने पर हमारी बहुत सी कॉल छूट जाती हैं। क्या आपका AI उन्हें उठा सकता है?" },
+      { "who": "agent", "text": "जी हाँ, बिल्कुल। Aira दिन-रात हर कॉल का जवाब देती है, अपॉइंटमेंट सीधे आपके कैलेंडर में बुक करती है, और हिंदी, अंग्रेज़ी और कन्नड़ में बात करती है। आपके क्लिनिक में महीने में लगभग कितनी कॉल आती हैं?",
+        "summary": { "recap": "आपने पूछा कि क्या Aira आपके डेंटल क्लिनिक की छूटी हुई कॉल उठा सकती है।", "points": ["Aira दिन-रात हर कॉल उठाती है और अपॉइंटमेंट कैलेंडर में बुक करती है", "हिंदी, अंग्रेज़ी और कन्नड़ में बात करती है"] } },
+      { "who": "customer", "text": "लगभग चार सौ। इसका खर्चा कितना होगा?" },
+      { "who": "agent", "text": "चार सौ कॉल के लिए हमारा Starter प्लान सही है: पच्चीस हज़ार रुपये एक बार का सेटअप, फिर पंद्रह हज़ार रुपये महीना, पाँच सौ कॉल तक। क्या मैं आपके लिए तीस मिनट का मुफ़्त डेमो बुक कर दूँ?",
+        "summary": { "recap": "आपने पूछा कि क्या Aira आपके डेंटल क्लिनिक की छूटी हुई कॉल उठा सकती है, और महीने की लगभग 400 कॉल का खर्चा कितना होगा।", "points": ["Aira दिन-रात हर कॉल उठाती है और अपॉइंटमेंट कैलेंडर में बुक करती है", "हिंदी, अंग्रेज़ी और कन्नड़ में बात करती है", "Starter प्लान: ₹25,000 एक बार का सेटअप + ₹15,000 महीना, 500 कॉल तक"] } },
+      { "who": "customer", "text": "हाँ, कल सुबह ठीक रहेगा। मेरा नाम डॉक्टर अर्जुन राव है।" },
+      { "who": "agent", "text": "हो गया, डॉक्टर राव। आपका डेमो कल सुबह ग्यारह बजे बुक है, और कैलेंडर इनवाइट भेज दिया है। और कुछ मदद करूँ?",
+        "booking": "11:00" },
+      { "who": "customer", "text": "नहीं, बस इतना ही। धन्यवाद!" },
+      { "who": "agent", "text": "धन्यवाद, डॉक्टर साहब। कल बात करते हैं!" }
+    ]
+  }
+}
